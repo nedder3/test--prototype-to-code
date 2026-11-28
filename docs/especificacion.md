@@ -7,7 +7,7 @@
 - R2. La finalización de la operación comercial se informa mediante un mail de comercial, en texto libre, con un número de operación. (dicho por la persona)
 - R3. El informe de existencias se envía a las 8 am los lunes, miércoles y viernes. (dicho por la persona)
 - R4. Cada operación se descuenta una sola vez, identificada por su número de operación. (dicho por la persona)
-- R5. Si el mail no se entiende, si la cantidad supera la existencia o si el producto no figura en el Excel, no se descuenta nada y el caso aparece como alerta en el informe. (dicho por la persona)
+- R5. Si el mail no se entiende, si la cantidad supera la existencia o si el producto no figura en el Excel, no se descuenta nada y el caso se avisa al responsable en un mail aparte, no en el informe de vendedores. (dicho por la persona; ajustado en E6)
 - R6. El Excel tiene las columnas código, producto y existencia. El ingreso de mercadería se carga a mano por una persona de depósito o administración. (dicho por la persona)
 - R7. Las operaciones canceladas o no finalizadas quedan fuera del proyecto: el stock no se toca. (dicho por la persona)
 - R8. El informe llega a cada vendedor por su casilla. (dicho por la persona)
@@ -48,21 +48,21 @@ Característica: Control de stock automatizado por mail
     Dado Llegó un mail de comercial del que no se puede sacar producto o cantidad
     Cuando El sistema revisa los mails
     Entonces No se descuenta nada
-    Y El informe lista ese mail como alerta para revisar
+    Y El responsable recibe un aviso para revisar ese mail
 
   @ESC-6 @etapa-2
   Escenario: Cantidad mayor que la existencia
     Dado Una operación finalizada pide más unidades que la existencia del producto
     Cuando Se actualiza el stock
     Entonces No se descuenta nada de esa operación
-    Y El informe la marca como alerta
+    Y El responsable recibe un aviso
 
   @ESC-7 @etapa-2
   Escenario: Producto que no figura en el Excel
     Dado Una operación finalizada menciona un producto que no está en el Excel
     Cuando Se actualiza el stock
     Entonces No se descuenta nada de esa operación
-    Y El informe la marca como alerta
+    Y El responsable recibe un aviso
 
   @ESC-8 @etapa-1
   Escenario: Misma operación en dos mails
@@ -83,7 +83,7 @@ Característica: Control de stock automatizado por mail
 - Si el sistema descuenta apenas llega el mail o solo antes de armar el informe de las 8 am.
 - Cómo se reconoce un producto en el mail: por código, por nombre o por ambos.
 - Dónde se guarda el Excel y quién mantiene la lista de casillas de vendedores.
-- A quién se avisa si falla el envío (hoy solo se marcan alertas dentro del informe).
+- A quién se avisa si falla el envío (hoy solo se avisa al responsable de las alertas; la casilla del responsable está por definir).
 
 ## Errores heredados
 - No hay artefacto original, así que no hay errores heredados.

@@ -26,4 +26,6 @@ Registro corto. Cada decisión lleva fecha, motivo y alternativa descartada.
 | 2026-11-28 | Un mail con más de una operación se rechaza como alerta | Evita descuentos mal atribuidos (H1); la persona pidió corregir los altos | Procesar cada operación del mail por separado |
 | 2026-11-28 | Una fila con existencia inválida no se toca y se avisa | Evita descontar sobre datos rotos (H2) | Tratarla como cero |
 | 2026-11-28 | Si falla el registro de operaciones, se deshace el descuento de la planilla | Evita descontar dos veces (H4) | Registrar antes de descontar |
+| 2026-11-28 | El informe de vendedores queda en texto plano, sin diseño ni marca | Lo decidió la persona en E6 | Mail HTML con diseño |
+| 2026-11-28 | Las alertas van solo a un responsable en un mail aparte, y solo si hay avisos | Lo decidió la persona en E6: los vendedores no tienen que ver avisos internos | Alertas al final del mismo mail |
 | 2026-11-28 | Se parte del texto de la idea: no hay artefacto original | Lo dijo la persona en E0 | Rearmar un original a partir de capturas |

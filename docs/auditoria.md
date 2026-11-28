@@ -1,6 +1,6 @@
 # Auditoría: Control de stock automatizado por mail
 
-> ETAPA 5 AUDITADA, PENDIENTE DE APROBACIÓN. Auditoría hecha por Sonnet (clase B) el 2026-11-28 sobre el código de `main`. La persona pidió corregir los 3 hallazgos altos (H1, H2 y H4) y se corrigieron con prueba primero: ahora pasan 51 pruebas y 0 errores de tipos. Los medios y bajos siguen abiertos.
+> ETAPA 5 APROBADA por la persona el 2026-11-28 (mensaje en el chat: "Aprobada, seguí"), con los hallazgos medios y bajos abiertos. Auditoría hecha por Sonnet (clase B) el 2026-11-28 sobre el código de `main`. La persona pidió corregir los 3 hallazgos altos (H1, H2 y H4) y se corrigieron con prueba primero: ahora pasan 51 pruebas y 0 errores de tipos. Los medios y bajos siguen abiertos.
 
 ## Estado de los hallazgos altos
 | Hallazgo | Estado | Qué se hizo |
