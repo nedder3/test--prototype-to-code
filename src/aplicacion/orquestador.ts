@@ -24,7 +24,10 @@ export interface ResultadoCorrida {
 
 const MENSAJES = {
   fallaLectura: "No se pudo leer el buzón, la planilla o el registro de operaciones.",
-  fallaGuardado: "No se pudo guardar el descuento en la planilla."
+  fallaGuardado: "No se pudo guardar el descuento en la planilla. No se registró ni se envió nada.",
+  fallaRegistro: "No se pudo registrar qué operaciones se descontaron.",
+  descuentoDeshecho: "Por eso se deshizo el descuento en la planilla y no se envió el informe.",
+  noSePudoDeshacer: "La planilla quedó con el descuento y no se pudo deshacer. Hay que revisar a mano las operaciones:"
 };
 
 const NUMERO_DE_DIA: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
@@ -71,9 +74,23 @@ export async function ejecutar(deps: Dependencias): Promise<ResultadoCorrida> {
 
   try {
     await deps.planilla.guardar(conciliacion.existencias);
-    await deps.registro.registrar(conciliacion.aplicadas);
   } catch (causa) {
     return { enviado: false, fallidos: [], error: `${MENSAJES.fallaGuardado} (${(causa as Error).message})` };
+  }
+
+  if (conciliacion.aplicadas.length > 0) {
+    try {
+      await deps.registro.registrar(conciliacion.aplicadas);
+    } catch (causa) {
+      const detalle = (causa as Error).message;
+      try {
+        await deps.planilla.guardar(datos.planilla);
+        return { enviado: false, fallidos: [], error: `${MENSAJES.fallaRegistro} ${MENSAJES.descuentoDeshecho} (${detalle})` };
+      } catch {
+        const numeros = conciliacion.aplicadas.join(", ");
+        return { enviado: false, fallidos: [], error: `${MENSAJES.fallaRegistro} ${MENSAJES.noSePudoDeshacer} ${numeros} (${detalle})` };
+      }
+    }
   }
 
   const informe = armarInforme(conciliacion.existencias, alertas, ahora);
