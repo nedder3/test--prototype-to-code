@@ -1,6 +1,6 @@
 # Rebanadas: Control de stock automatizado por mail
 
-> ETAPA 4 IMPLEMENTADA, PENDIENTE DE APROBACIÓN. Rebanadas confirmadas por la persona el 2026-11-28. Resultado real: 41 pruebas pasan y el chequeo de tipos no marca errores.
+> ETAPA 4 APROBADA por la persona el 2026-11-28 (mensaje en el chat: "Aprobada, seguí"). Rebanadas confirmadas por la persona el 2026-11-28. Resultado real: 41 pruebas pasan y el chequeo de tipos no marca errores.
 
 ## MVP
 - Objetivo: Enviar a los vendedores por mail el stock actualizado de la planilla, descontando las operaciones comerciales ya finalizadas.
