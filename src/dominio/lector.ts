@@ -8,8 +8,10 @@ type Lectura = { operacion: Operacion } | { motivo: string };
 
 function leerCuerpo(cuerpo: string): Lectura {
   const renglones = cuerpo.split(/\r?\n/).map((r) => r.trim()).filter(Boolean);
-  const numero = renglones.map((r) => PATRON_NUMERO.exec(r)?.[1]).find(Boolean);
+  const numeros = renglones.map((r) => PATRON_NUMERO.exec(r)?.[1]).filter((n): n is string => Boolean(n));
+  const numero = numeros[0];
   if (!numero) return { motivo: MOTIVOS.sinNumero };
+  if (numeros.length > 1) return { motivo: MOTIVOS.variasOperaciones };
 
   const lineas: LineaOperacion[] = [];
   for (const renglon of renglones) {
