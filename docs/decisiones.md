@@ -19,4 +19,8 @@ Registro corto. Cada decisión lleva fecha, motivo y alternativa descartada.
 | 2026-11-28 | Se leen los mails con "stock" en el asunto, y producto, cantidad y operación van en el cuerpo con formato acordado | Lo dijo la persona en E2 | IA que interpreta texto libre |
 | 2026-11-28 | Una tarea programada de Claude ejecuta todo con los conectores de Gmail y Google Sheets; las reglas van en código TypeScript probado | Lo eligió la persona en E3 | Programa propio en la nube con la API de Google |
 | 2026-11-28 | `.mcp.json` sigue vacío: los conectores de Google se conectan desde la app, con aprobación de la persona | Sin claves en archivos | Registrarlos a mano en `.mcp.json` |
+| 2026-11-28 | Cinco rebanadas: R0 base, R1 leer mails, R2 descontar, R3 informe, R4 envío | Las confirmó la persona en E4 | Cuatro rebanadas sin R0 |
+| 2026-11-28 | Formato provisional del mail: "Operación: número" y una línea "código: cantidad" por producto | Lo eligió la persona en E4 | Líneas con nombre de producto |
+| 2026-11-28 | Git iniciado en esta carpeta, una rama corta por rebanada integrada sin commits de fusión | Lo pidió la persona en E4 | Trabajar sin historial |
+| 2026-11-28 | Se envía el informe a cada vendedor por separado y un fallo no frena a los demás | Evita que un vendedor sin casilla bloquee al resto | Un solo mail con todos en copia |
 | 2026-11-28 | Se parte del texto de la idea: no hay artefacto original | Lo dijo la persona en E0 | Rearmar un original a partir de capturas |
