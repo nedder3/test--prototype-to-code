@@ -1,6 +1,6 @@
 # UX, marca y accesibilidad: Control de stock automatizado por mail
 
-> ETAPA 6 REDACTADA, PENDIENTE DE APROBACIÓN. Armada con las respuestas de la persona del 2026-11-28. Por defecto se mantiene el diseño original; no hubo rediseño.
+> ETAPA 6 APROBADA por la persona el 2026-11-28 (mensaje en el chat: "Aprobada, seguí"). Armada con las respuestas de la persona del 2026-11-28. Por defecto se mantiene el diseño original; no hubo rediseño.
 
 ## Qué ve cada persona
 | Quién | Qué recibe | Cuándo |

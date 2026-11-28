@@ -1,20 +1,24 @@
 # Despliegue: Control de stock automatizado por mail
 
-> BORRADOR POR CONFIRMAR. Sale de lo que dijo el material. Se completa en `/etapa-3` y se prueba en `/etapa-7`.
+> ETAPA 7 ACTUALIZADA, PENDIENTE DE APROBACIÓN FINAL. Con lo decidido en las etapas 2 y 3.
 
-## Qué dice el material
-- Framework: por confirmar en /etapa-0
-- Docker: El material no menciona Docker ni contenedores. Si el stack los necesita, se decide en /etapa-3.
-- Servicios de respaldo: ninguno mencionado
-- CI/CD: El material no nombra una plataforma de CI/CD. Se decide en /etapa-3.
+## Qué se decidió
+- Stack: TypeScript con Node, pruebas con vitest. (etapa 2)
+- Dónde corre: una tarea programada de Claude, con los conectores de Gmail y Google Sheets. Corre en la computadora de quien la crea y solo mientras la aplicación de Claude está abierta. (etapa 3)
+- Docker: no se usa. No hay contenedores ni servidor propio.
+- CI/CD: no hay. Las pruebas se corren a mano con `npm test`.
+- Servicios de respaldo: ninguno.
 
 ## Archivos de despliegue
-- Ninguno: no hace falta armar archivos de despliegue con lo que dice el material.
+- Ninguno. No hay Dockerfile ni flujo de integración continua.
 
-## Preguntas abiertas
-- ¿El proyecto se va a ejecutar en contenedores o se publica como una página?
-- ¿Hay algún sistema de integración continua en la organización?
+## Lo que falta antes de usarlo de verdad
+- Conectar Gmail y Google Sheets desde la aplicación de Claude.
+- Escribir el adaptador real y crear la tarea programada de lunes, miércoles y viernes antes de las 8 am.
+- Crear la planilla y la hoja de registro de operaciones.
+- Definir las casillas de los vendedores y del responsable.
+- Verificar si Gmail permite programar el envío.
 
 ## Reglas
-- Las claves viven en un `.env` local o en el almacén de secretos de la plataforma. Nunca en el código, la imagen ni el repositorio.
+- Las claves viven en un `.env` local o en el almacén de secretos de la plataforma. Nunca en el código, la imagen ni el repositorio. Hoy no hay ninguna.
 - Nada se ejecuta ni se publica sin tu orden escrita.
