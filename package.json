@@ -1,0 +1,16 @@
+{
+  "name": "control-de-stock-automatizado-por-mail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Descuenta stock de operaciones finalizadas y envia el informe de existencias a los vendedores.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
