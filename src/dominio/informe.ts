@@ -11,8 +11,8 @@ const TEXTOS = {
   asunto: "Existencia de productos al",
   sinProductos: "No hay productos cargados en la planilla.",
   sinExistencia: "sin existencia",
-  tituloAlertas: "Para revisar",
-  sinAlertas: "Nada para revisar.",
+  asuntoAvisos: "Stock: avisos para revisar al",
+  tituloAlertas: "Avisos para revisar a mano",
   tituloStock: "Existencia al día"
 };
 
@@ -30,23 +30,22 @@ function renglonDeProducto(fila: Existencia): string {
   return `${fila.codigo} - ${fila.producto}: ${detalle}`;
 }
 
-/** Arma el mail del informe: existencia vigente por producto y las alertas por revisar. */
-export function armarInforme(planilla: Existencia[], alertas: Alerta[], fecha: Date): Informe {
+/** Arma el mail para los vendedores: solo la existencia vigente por producto, sin avisos internos. */
+export function armarInforme(planilla: Existencia[], fecha: Date): Informe {
   const dia = formatearFecha(fecha);
   const productos = [...planilla].sort((a, b) => a.codigo.localeCompare(b.codigo));
   const bloqueStock = productos.length ? productos.map(renglonDeProducto) : [TEXTOS.sinProductos];
-  const bloqueAlertas = alertas.length
-    ? alertas.map((a) => `- ${a.referencia}: ${a.motivo}`)
-    : [TEXTOS.sinAlertas];
-
-  const cuerpo = [
-    `${TEXTOS.tituloStock} ${dia}`,
-    "",
-    ...bloqueStock,
-    "",
-    TEXTOS.tituloAlertas,
-    ...bloqueAlertas
-  ].join("\n");
-
+  const cuerpo = [`${TEXTOS.tituloStock} ${dia}`, "", ...bloqueStock].join("\n");
   return { asunto: `${TEXTOS.asunto} ${dia}`, cuerpo };
+}
+
+/** Arma el mail para quien administra: lo que hay que revisar a mano. Se envía solo si hay avisos. */
+export function armarAvisos(alertas: Alerta[], fecha: Date): Informe {
+  const dia = formatearFecha(fecha);
+  const cuerpo = [
+    TEXTOS.tituloAlertas,
+    "",
+    ...alertas.map((a) => `- ${a.referencia}: ${a.motivo}`)
+  ].join("\n");
+  return { asunto: `${TEXTOS.asuntoAvisos} ${dia} (${alertas.length})`, cuerpo };
 }

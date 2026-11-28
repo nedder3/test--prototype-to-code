@@ -1,6 +1,6 @@
 import { DIAS_DE_ENVIO, ZONA_HORARIA } from "../config";
 import { conciliar } from "../dominio/conciliador";
-import { armarInforme } from "../dominio/informe";
+import { armarAvisos, armarInforme, type Informe } from "../dominio/informe";
 import { leerOperaciones } from "../dominio/lector";
 import type { Alerta } from "../dominio/tipos";
 import type { Buzon, Planilla, Registro, Reloj } from "../puertos";
@@ -12,6 +12,8 @@ export interface Dependencias {
   reloj: Reloj;
   /** Casillas de los vendedores. Se le envía a cada una por separado. */
   vendedores: string[];
+  /** Casilla de quien recibe los avisos para revisar a mano. */
+  responsable: string;
 }
 
 export interface ResultadoCorrida {
@@ -93,14 +95,22 @@ export async function ejecutar(deps: Dependencias): Promise<ResultadoCorrida> {
     }
   }
 
-  const informe = armarInforme(conciliacion.existencias, alertas, ahora);
+  const informe = armarInforme(conciliacion.existencias, ahora);
   const fallidos: string[] = [];
-  for (const vendedor of deps.vendedores) {
+  const enviarA = async (destinatario: string, contenido: Informe): Promise<boolean> => {
     try {
-      await conReintento(() => deps.buzon.enviarInforme(vendedor, informe));
+      await conReintento(() => deps.buzon.enviarInforme(destinatario, contenido));
+      return true;
     } catch {
-      fallidos.push(vendedor);
+      fallidos.push(destinatario);
+      return false;
     }
+  };
+
+  let recibieron = 0;
+  for (const vendedor of deps.vendedores) {
+    if (await enviarA(vendedor, informe)) recibieron += 1;
   }
-  return { enviado: fallidos.length < deps.vendedores.length || deps.vendedores.length === 0, fallidos };
+  if (alertas.length > 0) await enviarA(deps.responsable, armarAvisos(alertas, ahora));
+  return { enviado: recibieron > 0 || deps.vendedores.length === 0, fallidos };
 }
