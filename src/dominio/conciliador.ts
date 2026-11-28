@@ -11,8 +11,13 @@ function totalesPorCodigo(operacion: Operacion): Map<string, number> {
 }
 
 /** Devuelve el motivo por el que la operación no se puede descontar, o null si se puede. */
-function motivoDeRechazo(totales: Map<string, number>, saldo: Map<string, number>): string | null {
+function motivoDeRechazo(
+  totales: Map<string, number>,
+  saldo: Map<string, number>,
+  invalidos: Set<string>
+): string | null {
   for (const [codigo, cantidad] of totales) {
+    if (invalidos.has(codigo)) return MOTIVOS.existenciaInvalida;
     const disponible = saldo.get(codigo);
     if (disponible === undefined) return MOTIVOS.productoInexistente;
     if (cantidad > disponible) return MOTIVOS.cantidadSuperaExistencia;
@@ -30,15 +35,17 @@ export function conciliar(
   planilla: Existencia[],
   yaProcesadas: string[]
 ): ResultadoConciliacion {
-  const saldo = new Map(planilla.map((fila) => [fila.codigo, fila.existencia]));
+  const esValida = (fila: Existencia) => Number.isFinite(fila.existencia) && fila.existencia >= 0;
+  const invalidos = new Set(planilla.filter((fila) => !esValida(fila)).map((fila) => fila.codigo));
+  const saldo = new Map(planilla.filter(esValida).map((fila) => [fila.codigo, fila.existencia]));
   const vistas = new Set(yaProcesadas);
   const aplicadas: string[] = [];
-  const alertas: Alerta[] = [];
+  const alertas: Alerta[] = [...invalidos].map((codigo) => ({ referencia: codigo, motivo: MOTIVOS.existenciaInvalida }));
 
   for (const operacion of operaciones) {
     if (vistas.has(operacion.numero)) continue;
     const totales = totalesPorCodigo(operacion);
-    const motivo = motivoDeRechazo(totales, saldo);
+    const motivo = motivoDeRechazo(totales, saldo, invalidos);
     if (motivo) {
       alertas.push({ referencia: operacion.numero, motivo });
       continue;
@@ -48,6 +55,7 @@ export function conciliar(
     aplicadas.push(operacion.numero);
   }
 
-  const existencias = planilla.map((fila) => ({ ...fila, existencia: saldo.get(fila.codigo) ?? fila.existencia }));
+  // Las filas inválidas se devuelven tal cual: nunca se corrigen a ciegas.
+  const existencias = planilla.map((fila) => (esValida(fila) ? { ...fila, existencia: saldo.get(fila.codigo) ?? fila.existencia } : { ...fila }));
   return { existencias, aplicadas, alertas };
 }
