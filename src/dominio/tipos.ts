@@ -22,6 +22,20 @@ export interface Alerta {
   motivo: string;
 }
 
+/** Una fila de la planilla: código, producto y existencia. */
+export interface Existencia {
+  codigo: string;
+  producto: string;
+  existencia: number;
+}
+
+export interface ResultadoConciliacion {
+  existencias: Existencia[];
+  /** Números de operación descontados en esta corrida. */
+  aplicadas: string[];
+  alertas: Alerta[];
+}
+
 export interface ResultadoLectura {
   operaciones: Operacion[];
   alertas: Alerta[];
