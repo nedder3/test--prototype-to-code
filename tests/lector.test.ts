@@ -50,3 +50,16 @@ describe("@ESC-5 Mail que no se entiende", () => {
     expect(r.alertas).toHaveLength(1);
   });
 });
+
+describe("@ESC-5 Mail con varias operaciones (hallazgo H1)", () => {
+  it.each([
+    ["dos números distintos", "Operación: 1\nA-100: 1\nOperación: 2\nB-200: 9"],
+    ["el mismo número repetido", "Operación: 1\nA-100: 1\nOperación: 1\nB-200: 2"]
+  ])("Dado un mail con %s, cuando se revisan los mails, entonces no se procesa y queda una alerta", (_nombre, cuerpo) => {
+    const r = leerOperaciones([mail({ id: "mv", cuerpo })]);
+    expect(r.operaciones).toEqual([]);
+    expect(r.alertas).toHaveLength(1);
+    expect(r.alertas[0]?.referencia).toBe("mv");
+    expect(r.alertas[0]?.motivo).toMatch(/más de una operación/i);
+  });
+});
