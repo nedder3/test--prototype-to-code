@@ -1,7 +1,13 @@
 # Auditoría: Control de stock automatizado por mail
 
-> ETAPA 5 AUDITADA, PENDIENTE DE APROBACIÓN. Auditoría hecha por Sonnet (clase B) el 2026-11-28 sobre el código de `main`. No se corrigió nada: la persona decide qué se arregla.
+> ETAPA 5 AUDITADA, PENDIENTE DE APROBACIÓN. Auditoría hecha por Sonnet (clase B) el 2026-11-28 sobre el código de `main`. La persona pidió corregir los 3 hallazgos altos (H1, H2 y H4) y se corrigieron con prueba primero: ahora pasan 51 pruebas y 0 errores de tipos. Los medios y bajos siguen abiertos.
 
+## Estado de los hallazgos altos
+| Hallazgo | Estado | Qué se hizo |
+| :- | :- | :- |
+| H1 Mail con varias operaciones | corregido | Un mail con más de un "Operación:" no se procesa y queda como alerta. Cubierto con 2 pruebas |
+| H2 Existencia que no es un número | corregido | La fila inválida no se toca y queda como alerta. Una operación que la pide no se descuenta. Cubierto con 4 pruebas |
+| H4 Fallo del registro tras guardar | corregido | Si falla el registro se deshace el descuento y no se envía el informe. Si tampoco se puede deshacer, el error pide revisar a mano y nombra las operaciones. El mensaje de guardado ya no confunde. Cubierto con 3 pruebas |
 ## Cómo se auditó
 1. Pasada barata: se corrieron las pruebas y el chequeo de tipos, se buscaron claves en los archivos y en el historial de git, y se corrió `npm audit`.
 2. Se contrastó cada escenario ESC con sus pruebas.
@@ -95,4 +101,4 @@
 - Las guardias de `.claude/hooks/` no se probaron en esta auditoría.
 
 ## Resumen
-3 hallazgos altos (H1, H2, H4), 4 medios (H3, H5, H6, H8) y 4 bajos (H7, H9, H10, H11). Ninguno se corrigió. Los altos conviene resolverlos antes de conectar los mails reales.
+3 hallazgos altos (H1, H2, H4): corregidos. 4 medios (H3, H5, H6, H8) y 4 bajos (H7, H9, H10, H11): abiertos. De H11 ya se agregaron las pruebas de mail con varias operaciones, existencia inválida y fallas de guardado; faltan las de código repetido y lista de vendedores vacía. Conviene resolver H3, H5 y H6 antes de conectar los mails reales, y definir con Comercial el asunto exacto.

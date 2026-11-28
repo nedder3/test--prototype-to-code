@@ -23,4 +23,7 @@ Registro corto. Cada decisión lleva fecha, motivo y alternativa descartada.
 | 2026-11-28 | Formato provisional del mail: "Operación: número" y una línea "código: cantidad" por producto | Lo eligió la persona en E4 | Líneas con nombre de producto |
 | 2026-11-28 | Git iniciado en esta carpeta, una rama corta por rebanada integrada sin commits de fusión | Lo pidió la persona en E4 | Trabajar sin historial |
 | 2026-11-28 | Se envía el informe a cada vendedor por separado y un fallo no frena a los demás | Evita que un vendedor sin casilla bloquee al resto | Un solo mail con todos en copia |
+| 2026-11-28 | Un mail con más de una operación se rechaza como alerta | Evita descuentos mal atribuidos (H1); la persona pidió corregir los altos | Procesar cada operación del mail por separado |
+| 2026-11-28 | Una fila con existencia inválida no se toca y se avisa | Evita descontar sobre datos rotos (H2) | Tratarla como cero |
+| 2026-11-28 | Si falla el registro de operaciones, se deshace el descuento de la planilla | Evita descontar dos veces (H4) | Registrar antes de descontar |
 | 2026-11-28 | Se parte del texto de la idea: no hay artefacto original | Lo dijo la persona en E0 | Rearmar un original a partir de capturas |
