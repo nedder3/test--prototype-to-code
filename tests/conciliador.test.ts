@@ -90,3 +90,32 @@ describe("@ESC-8 Misma operación en dos mails", () => {
     expect(r.aplicadas).toEqual(["9"]);
   });
 });
+
+describe("@ESC-6 Existencia inválida en la planilla (hallazgo H2)", () => {
+  const conFilaRota = (existencia: number): Existencia[] => [
+    { codigo: "A-100", producto: "Producto de prueba A", existencia: 10 },
+    { codigo: "C-300", producto: "Producto de prueba C", existencia }
+  ];
+
+  it.each([
+    ["no numérica", Number.NaN],
+    ["negativa", -2],
+    ["infinita", Number.POSITIVE_INFINITY]
+  ])("Dado un producto con existencia %s, cuando una operación lo pide, entonces no se descuenta nada y queda una alerta", (_nombre, valor) => {
+    const r = conciliar([operacion("20", ["A-100", 1], ["C-300", 1])], conFilaRota(valor), []);
+    expect(existenciaDe(r.existencias, "A-100")).toBe(10);
+    expect(r.aplicadas).toEqual([]);
+    expect(r.alertas.some((a) => a.referencia === "20" && /no es un número válido/i.test(a.motivo))).toBe(true);
+  });
+
+  it("Dado un producto con existencia inválida que nadie pide, cuando se actualiza el stock, entonces igual se avisa la fila para revisar", () => {
+    const r = conciliar([operacion("21", ["A-100", 1])], conFilaRota(Number.NaN), []);
+    expect(existenciaDe(r.existencias, "A-100")).toBe(9);
+    expect(r.alertas.some((a) => a.referencia === "C-300")).toBe(true);
+  });
+
+  it("Dado una fila con existencia inválida, cuando se actualiza el stock, entonces la fila queda sin tocar", () => {
+    const r = conciliar([], conFilaRota(Number.NaN), []);
+    expect(Number.isNaN(existenciaDe(r.existencias, "C-300"))).toBe(true);
+  });
+});
