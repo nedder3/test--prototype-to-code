@@ -136,3 +136,40 @@ describe("Adaptadores nulos", () => {
     expect(r.error).toBeUndefined();
   });
 });
+
+describe("@ESC-8 Fallas al guardar (hallazgo H4)", () => {
+  it("Dado que falla el registro después de descontar, cuando corre el proceso, entonces se deshace el descuento y no se envía el informe", async () => {
+    const { buzon, hoja, registro, deps } = armar({ mails: [mailFinalizada("m1", "1234")] });
+    registro.registrar = async () => { throw new Error("El registro no responde"); };
+    const r = await ejecutar(deps);
+    expect(hoja.filas).toEqual(planilla());
+    expect(r.enviado).toBe(false);
+    expect(r.error).toMatch(/se deshizo/i);
+    expect(buzon.enviados).toEqual([]);
+  });
+
+  it("Dado que falla el registro y tampoco se puede deshacer, cuando corre el proceso, entonces se pide revisar a mano y se nombran las operaciones", async () => {
+    const { hoja, registro, deps } = armar({ mails: [mailFinalizada("m1", "1234")] });
+    const guardar = hoja.guardar.bind(hoja);
+    let llamadas = 0;
+    hoja.guardar = async (filas) => {
+      llamadas += 1;
+      if (llamadas > 1) throw new Error("La planilla no responde");
+      await guardar(filas);
+    };
+    registro.registrar = async () => { throw new Error("El registro no responde"); };
+    const r = await ejecutar(deps);
+    expect(r.enviado).toBe(false);
+    expect(r.error).toMatch(/revisar a mano/i);
+    expect(r.error).toContain("1234");
+  });
+
+  it("Dado que falla el guardado de la planilla, cuando corre el proceso, entonces no se registra nada y no se envía el informe", async () => {
+    const { buzon, hoja, registro, deps } = armar({ mails: [mailFinalizada("m1", "1234")] });
+    hoja.guardar = async () => { throw new Error("La planilla no responde"); };
+    const r = await ejecutar(deps);
+    expect(r.error).toMatch(/no se pudo guardar/i);
+    expect(registro.numeros).toEqual([]);
+    expect(buzon.enviados).toEqual([]);
+  });
+});
