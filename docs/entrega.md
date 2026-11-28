@@ -1,6 +1,6 @@
 # Entrega: Control de stock automatizado por mail
 
-> ETAPA 7 REDACTADA, PENDIENTE DE APROBACIÓN FINAL. Fecha: 2026-11-28.
+> ETAPA 7 REDACTADA Y PUBLICADA, PENDIENTE DE APROBACIÓN FINAL. Fecha: 2026-11-28.
 
 ## Qué se entrega
 - Código TypeScript con las reglas del negocio: lector de mails, conciliador de stock, informe, avisos y orquestador, con puertos y adaptadores falsos y nulos.
@@ -46,7 +46,7 @@
 | Cómo se carga el ingreso de mercadería | Respondida: a mano en la planilla |
 
 ## Publicación manual guiada
-Destino indicado por la persona: el repositorio `nedder3/test--prototype-to-code` en GitHub. Al revisarlo se vio que está vacío y que es **público**: cualquiera puede ver lo que se suba. No se subió nada todavía.
+Destino indicado por la persona: el repositorio `nedder3/test--prototype-to-code` en GitHub. Al revisarlo se vio que está vacío y que es **público**: cualquiera puede ver lo que se suba. Se subió la rama `main` el 2026-11-28 por orden de la persona, con su clave SSH.
 
 Pasos, si la persona lo hace sola:
 1. Abrí una terminal en esta carpeta.
@@ -59,4 +59,4 @@ El disparo automático desde GitHub es opcional y solo hacia una versión privad
 ## Para entregar
 - [x] README en lenguaje claro y `.env.example` sin valores reales.
 - [x] Sin claves ni datos reales en el repositorio ni en el historial.
-- [ ] Publicación: pendiente de la orden de la persona.
+- [x] Publicación: `main` subida a `nedder3/test--prototype-to-code`.
