@@ -1,6 +1,6 @@
 # Entrega: Control de stock automatizado por mail
 
-> ETAPA 7 REDACTADA Y PUBLICADA, PENDIENTE DE APROBACIÓN FINAL. Fecha: 2026-11-28.
+> ETAPA 7 APROBADA por la persona el 2026-11-28 (mensaje en el chat: "Aprobada, cerrar"). Proyecto cerrado y publicado. Fecha: 2026-11-28.
 
 ## Qué se entrega
 - Código TypeScript con las reglas del negocio: lector de mails, conciliador de stock, informe, avisos y orquestador, con puertos y adaptadores falsos y nulos.
