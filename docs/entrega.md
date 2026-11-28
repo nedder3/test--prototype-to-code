@@ -7,7 +7,7 @@
 - 55 pruebas que pasan, en 4 archivos. Los 9 escenarios ESC-1 a ESC-9 tienen al menos una prueba.
 - README con resumen, arquitectura, costos, formatos, guía de ejecución y lista de entregables.
 - Documentos de cada etapa en `docs/` y registro de decisiones con fecha.
-- Historial de git de 22 commits, todos de una sola línea con el estilo del proyecto, sin firmas.
+- Historial de git de 24 commits, todos de una sola línea con el estilo del proyecto, sin firmas.
 
 ## Revisión antes de entregar (hecha el 2026-11-28)
 | Control | Resultado |
@@ -16,7 +16,7 @@
 | Claves en archivos e historial | Ninguna. Las únicas coincidencias eran los patrones de la guardia de claves |
 | Archivos de claves versionados | Ninguno. Solo `.env.example`, sin valores |
 | Datos reales | Ninguno. Los ejemplos y las pruebas usan datos inventados y casillas `ejemplo.test` |
-| Estilo del historial | 22 de 22 commits cumplen `tipo(alcance): descripción` en una línea |
+| Estilo del historial | 22 commits revisados con la guardia de formato, 22 cumplen `tipo(alcance): descripción` en una línea |
 | Firmas automáticas en commits | Ninguna |
 
 ## Lo que NO está hecho
