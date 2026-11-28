@@ -5,6 +5,7 @@ import { NuloBuzon, NuloRegistro, NuloReloj, NulaPlanilla } from "../src/adaptad
 import type { Existencia, Mail } from "../src/dominio/tipos";
 
 const VENDEDORES = ["vendedor1@ejemplo.test", "vendedor2@ejemplo.test"];
+const RESPONSABLE = "responsable@ejemplo.test";
 
 // Hora de Argentina = UTC-3. 30/11/2026 es lunes.
 const enArgentina = (dia: number, hora = 8, mes = 10) => new Date(Date.UTC(2026, mes, dia, hora + 3, 0, 0));
@@ -28,7 +29,7 @@ function armar(opciones: { ahora?: Date; mails?: Mail[]; filas?: Existencia[]; r
   const hoja = new FalsaPlanilla(opciones.filas ?? planilla());
   const registro = opciones.registro ?? new FalsoRegistro();
   const reloj = new FalsoReloj(opciones.ahora ?? LUNES);
-  return { buzon, hoja, registro, reloj, deps: { buzon, planilla: hoja, registro, reloj, vendedores: VENDEDORES } };
+  return { buzon, hoja, registro, reloj, deps: { buzon, planilla: hoja, registro, reloj, vendedores: VENDEDORES, responsable: RESPONSABLE } };
 }
 
 describe("@ESC-4 Envío programado", () => {
@@ -96,11 +97,12 @@ describe("@ESC-1 y @ESC-8 Operación finalizada que llega dos veces", () => {
     expect(segunda.hoja.filas[0]?.existencia).toBe(7);
   });
 
-  it("Dado una operación con producto inexistente, cuando corre el proceso, entonces el informe la muestra como alerta", async () => {
+  it("Dado una operación con producto inexistente, cuando corre el proceso, entonces el responsable recibe el aviso", async () => {
     const { buzon, hoja, deps } = armar({ mails: [mailFinalizada("m3", "77", "Z-999: 1")] });
     await ejecutar(deps);
     expect(hoja.filas).toEqual(planilla());
-    expect(buzon.enviados[0]?.informe.cuerpo).toContain("77");
+    const aviso = buzon.enviados.find((e) => e.destinatario === RESPONSABLE);
+    expect(aviso?.informe.cuerpo).toContain("77");
   });
 });
 
@@ -131,7 +133,8 @@ describe("Adaptadores nulos", () => {
       planilla: new NulaPlanilla(),
       registro: new NuloRegistro(),
       reloj: new NuloReloj(LUNES),
-      vendedores: VENDEDORES
+      vendedores: VENDEDORES,
+      responsable: RESPONSABLE
     });
     expect(r.error).toBeUndefined();
   });
@@ -171,5 +174,29 @@ describe("@ESC-8 Fallas al guardar (hallazgo H4)", () => {
     expect(r.error).toMatch(/no se pudo guardar/i);
     expect(registro.numeros).toEqual([]);
     expect(buzon.enviados).toEqual([]);
+  });
+});
+
+describe("@ESC-5 y @ESC-6 Avisos solo para el responsable", () => {
+  it("Dado una operación con alerta, cuando corre el proceso, entonces los vendedores no ven el aviso", async () => {
+    const { buzon, deps } = armar({ mails: [mailFinalizada("m3", "77", "Z-999: 1")] });
+    await ejecutar(deps);
+    const aVendedores = buzon.enviados.filter((e) => VENDEDORES.includes(e.destinatario));
+    expect(aVendedores).toHaveLength(2);
+    for (const envio of aVendedores) expect(envio.informe.cuerpo).not.toContain("77");
+  });
+
+  it("Dado que no hay alertas, cuando corre el proceso, entonces no se le escribe al responsable", async () => {
+    const { buzon, deps } = armar({ mails: [mailFinalizada("m1", "1234")] });
+    await ejecutar(deps);
+    expect(buzon.enviados.some((e) => e.destinatario === RESPONSABLE)).toBe(false);
+  });
+
+  it("Dado que no se puede avisar al responsable, cuando corre el proceso, entonces se informa y los vendedores reciben igual el informe", async () => {
+    const { buzon, deps } = armar({ mails: [mailFinalizada("m3", "77", "Z-999: 1")] });
+    buzon.fallarEnvioA.add(RESPONSABLE);
+    const r = await ejecutar(deps);
+    expect(r.fallidos).toEqual([RESPONSABLE]);
+    expect(buzon.enviados.map((e) => e.destinatario)).toEqual(VENDEDORES);
   });
 });
